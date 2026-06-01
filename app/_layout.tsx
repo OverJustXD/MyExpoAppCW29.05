@@ -1,24 +1,62 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
-import { Stack } from 'expo-router';
-import { StatusBar } from 'expo-status-bar';
-import 'react-native-reanimated';
+import { DrawerContentScrollView, DrawerItemList } from "@react-navigation/drawer";
+import { Drawer } from "expo-router/drawer";
+import { Alert, Image, Pressable, Text, View } from "react-native";
 
-import { useColorScheme } from '@/hooks/use-color-scheme';
-
-export const unstable_settings = {
-  anchor: '(tabs)',
-};
-
-export default function RootLayout() {
-  const colorScheme = useColorScheme();
-
+function CustomDrawerContent(props: any) {
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <Stack>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="modal" options={{ presentation: 'modal', title: 'Modal' }} />
-      </Stack>
-      <StatusBar style="auto" />
-    </ThemeProvider>
+    <DrawerContentScrollView {...props} contentContainerStyle={{ flex: 1 }}>
+      <View style={{ padding: 20, alignItems: "center", borderBottomWidth: 1, borderBottomColor: "#ccc" }}>
+        <Image
+          source={{ uri: "https://i.pravatar.cc/150?img=12" }}
+          style={{ width: 80, height: 80, borderRadius: 40 }}
+        />
+        <Text style={{ fontSize: 18, fontWeight: "bold", marginTop: 10 }}>
+          Тимур Капер
+        </Text>
+      </View>
+
+      <View style={{ flex: 1, marginTop: 10 }}>
+        <DrawerItemList {...props} />
+      </View>
+
+      <View style={{ padding: 20, borderTopWidth: 1, borderTopColor: "#ccc" }}>
+        <Pressable
+          onPress={() => Alert.alert("Вихід", "Logout натиснуто")}
+          style={{
+            backgroundColor: "#ff4d4d",
+            padding: 12,
+            borderRadius: 8,
+            alignItems: "center",
+          }}
+        >
+          <Text style={{ color: "white", fontWeight: "bold" }}>Вийти</Text>
+        </Pressable>
+      </View>
+    </DrawerContentScrollView>
+  );
+}
+
+export default function Layout() {
+  return (
+    <Drawer drawerContent={(props) => <CustomDrawerContent {...props} />}>
+      <Drawer.Screen name="(tabs)" options={{ title: "Головна" }} />
+      <Drawer.Screen name="profile" options={{ title: "Профіль" }} />
+      <Drawer.Screen name="users" options={{ title: "Список користувачів" }} />
+      
+      <Drawer.Screen 
+        name="user" 
+        options={{ 
+          title: "Профіль детально",
+          drawerItemStyle: { display: "none" } 
+        }} 
+      />
+      <Drawer.Screen 
+        name="details" 
+        options={{ 
+          title: "Деталі",
+          drawerItemStyle: { display: "none" } 
+        }} 
+      />
+    </Drawer>
   );
 }
